@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tic Tac Toe</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <h1>Tic Tac Toe</h1>
+  <p id="turn">Turn: X</p>
+
+  <!-- Game Board -->
+  <div class="board" id="board">
+
+    <!--board's 9 cells -->
+    <div class="cell" data-index="0"></div>
+    <div class="cell" data-index="1"></div>
+    <div class="cell" data-index="2"></div>
+    <div class="cell" data-index="3"></div>
+    <div class="cell" data-index="4"></div>
+    <div class="cell" data-index="5"></div>
+    <div class="cell" data-index="6"></div>
+    <div class="cell" data-index="7"></div>
+    <div class="cell" data-index="8"></div>
+    <div class="win-line" id="winLine"></div>
+</div>
+
+  <!-- Winner Section -->
+  <div id="winnerMessage">
+    <p id="winnerText"></p>
+    <img id="happyGif" src="happy.gif" alt="Winner GIF" style="display:none;" />
+  </div>
+
+  <!-- Reset Button -->
+  <button id="resetBtn">Reset Game</button>
+
+  <!-- Click Sound -->
+  <audio id="clickSound" src="mouse-click.mp3"></audio>
+
+  <script src="main.js"></script>
+</body>
+</html>

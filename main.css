@@ -1,0 +1,125 @@
+/* Base styling for the entire page */
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f4d0ed; 
+    margin: 0;
+    padding: 20px;
+  }
+  
+  /* Main heading */
+  h1 {
+    /*margin-top: 20px;*/
+    margin-bottom: 10px;
+    font-size: 2rem;  /* This means 1rem = 16px */
+  }
+  
+  /* Player turn display (e.g., "Turn: X") */
+  #turn {
+    font-size: 1.25rem;
+   /* margin: 10px;  */
+    margin-bottom: 15px;
+    color: #333;
+  }
+  
+  /* Game board container */
+  .board {
+    display: grid;                                   /*Use CSS Grid for layout */
+    grid-template-columns: repeat(3, 1fr);  /* 3 equal-width columns */
+    gap: 5px;                               /* Space between cells */
+    max-width: 300px;                       /* Limit board width */
+    margin: 20px auto;                      /* Center the board horizontally */
+  }  
+
+  .board {
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 5px;
+    background-color: #ddd;
+    position: relative; /* Needed for positioning win line */
+  }
+  
+  
+  /* Individual cell styling */
+  .cell {
+    width: 100px;
+    height: 100px;
+    background-color: #ffffffcc;    /* Initial cell background *         /* Soft white with slight transparency */
+    border: 2px solid #444;
+    font-size: 2rem;                           /* Large X or O */
+    display: flex;                              /* Center content using Flexbox */
+    align-items: center;                        /* Vertically center */
+    justify-content: center;                    /* Horizontally center */ 
+    cursor: pointer;                              /* Show pointer cursor on hover */
+    user-select: none;                            /* Prevent text selection on click */
+    transition: background-color 0.3s ease;     /* Smooth transition when clicked */
+  }
+  
+  /* Change cell color when clicked (when it contains X or O) */
+  .cell:not(:empty) {
+    background-color: #c3d2b4; /* Light green background when filled */
+  }
+
+
+  
+  /* Winner section hidden by default */
+  #winnerMessage {
+    display: none;                                  /* Hidden until someone wins or draws */
+    margin-top: 20px;
+  }
+  
+  /* Happy GIF shown on win */
+  #happyGif {
+    width: 120px;
+    margin-top: 10px;
+  }
+  
+ /* Reset button styling */
+  #resetBtn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    background-color: #5586be;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;                              
+  }
+  
+  /* Button hover effect for better UX */
+  #resetBtn:hover {
+    background-color: #1c66b5;
+  }
+  
+
+  /* -------------------------------
+  Responsive Design: 
+  This media query triggers when the screen width is <= 400px (like phones)
+--------------------------------*/
+
+  /* Responsive design for smaller screens */
+  @media (max-width: 400px) {
+
+    /* Make cells smaller on small screens */
+    .cell {
+      width: 80px;
+      height: 80px;
+      font-size: 1.5rem;
+    }
+  
+    /* Make board width smaller to fit screen */
+    .board {
+      max-width: 260px;
+    }
+  
+     /* Make the happy GIF smaller */
+    #happyGif {
+      width: 100px;
+      margin:0;
+    }
+  }
+  
